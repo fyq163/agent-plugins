@@ -28,7 +28,7 @@ cd agent-plugins
 codex plugin marketplace add "$PWD"
 ```
 
-Then install the plugins you need. See [MARKETPLACE.md](MARKETPLACE.md#install-by-plugin) for commands and setup notes for every plugin and supported client.
+Then install the plugins you need. See the [installation guide](docs/INSTALL.md) for Codex, Claude Code, Grok, and OpenCode, and [MARKETPLACE.md](MARKETPLACE.md#install-by-plugin) for the plugin catalog.
 
 ## Updating plugins
 
