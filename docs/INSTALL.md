@@ -1,6 +1,6 @@
 # Install FYQ Agent Plugins
 
-Choose the section for your client. Codex, Claude Code, and Grok use the marketplace. OpenCode uses the plugins and skills described below.
+Choose the section for your client. Codex, Claude Code, and Grok use the marketplace catalogs. Antigravity uses `.agents/plugins.json` discovery manifests (plus `agy plugin install` for external GitHub plugins). OpenCode uses the plugins and skills described below.
 
 ## Codex
 
@@ -55,6 +55,37 @@ grok plugin marketplace add fyq163/agent-plugins
 grok plugin install istoresos@fyq-skills --trust
 grok plugin install mcp-ssh-manager@fyq-skills --trust
 grok plugin install devops-ssh@fyq-skills --trust
+```
+
+## Antigravity
+
+Antigravity does not use third-party `marketplace.json` feeds, and instead loads multi-plugin repositories via `plugins.json` discovery manifests.
+
+Clone the repository with submodules:
+
+```bash
+git clone --recurse-submodules https://github.com/fyq163/agent-plugins.git
+```
+
+Then inherit `.agents/plugins.json` globally in `~/.gemini/config/plugins.json` (Antigravity does not expand `~`, so use an absolute path):
+
+```json
+{
+  "inherits": [
+    {
+      "path": "/absolute/path/to/agent-plugins/.agents/plugins.json"
+    }
+  ]
+}
+```
+
+This automatically activates all bundled plugins (`mcp-ssh-manager`, `devops-ssh`, `istoresos`, `azure-devops-board`, and `command-audit`). You can also filter with `include_only` or `exclude`.
+
+For the two external GitHub plugins in this catalog (which ship Antigravity support upstream):
+
+```bash
+agy plugin install https://github.com/ayghri/i-have-adhd
+agy plugin install https://github.com/DietrichGebert/ponytail
 ```
 
 ## OpenCode

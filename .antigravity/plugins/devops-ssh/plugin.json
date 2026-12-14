@@ -1,0 +1,23 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "devops-ssh",
+  "displayName": "DevOps SSH",
+  "version": "1.0.0",
+  "description": "SSH access to personal VPS servers (osaka1, oracle1, osaka0, oracle0): deploy, healthcheck, logs, file copy, and common pitfalls.",
+  "author": {
+    "name": "fyq163",
+    "url": "https://github.com/fyq163"
+  },
+  "keywords": [
+    "ssh",
+    "vps",
+    "devops",
+    "deploy",
+    "healthcheck"
+  ],
+  "suggestedPrompts": [
+    "Check service status and logs on osaka1",
+    "Deploy updates to oracle1 safely",
+    "Verify SSH host aliases before running remote commands"
+  ]
+}

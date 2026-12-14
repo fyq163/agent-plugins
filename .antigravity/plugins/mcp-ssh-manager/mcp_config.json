@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mcp-ssh-manager": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/../../../plugins/codex-plugin-ssh-manager/src/index.js"
+      ]
+    }
+  }
+}

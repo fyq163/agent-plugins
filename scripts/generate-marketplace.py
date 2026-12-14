@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate MARKETPLACE.md from the three marketplace catalogs."""
+"""Generate MARKETPLACE.md from the marketplace catalogs."""
 import json
 import pathlib
 
@@ -26,12 +26,36 @@ def unique_plugins(entries):
 codex = load_catalog(ROOT / ".agents/plugins/marketplace.json")
 claude = load_catalog(ROOT / ".claude-plugin/marketplace.json")
 grok = load_catalog(ROOT / ".grok-plugin/marketplace.json")
+antigravity_manifest = load_catalog(ROOT / ".agents/plugins.json")
 
 codex_plugins = unique_plugins(codex.get("plugins", []))
 claude_plugins = unique_plugins(claude.get("plugins", [])) if claude else []
 grok_plugins = unique_plugins(grok.get("plugins", [])) if grok else []
 claude_names = {plugin["name"] for plugin in claude_plugins}
 grok_names = {plugin["name"] for plugin in grok_plugins}
+
+antigravity_local = set()
+if antigravity_manifest:
+    for entry in antigravity_manifest.get("entries", []):
+        entry_dir = ROOT / entry["path"]
+        if not entry_dir.is_dir():
+            continue
+        include_only = set(entry.get("include_only", []))
+        exclude = set(entry.get("exclude", []))
+        for child in entry_dir.iterdir():
+            if not child.is_dir():
+                continue
+            if include_only and child.name not in include_only:
+                continue
+            if child.name in exclude:
+                continue
+            if (child / "plugin.json").exists() or (child / ".antigravity-plugin/plugin.json").exists():
+                antigravity_local.add(child.name)
+
+antigravity_urls = {
+    "i-have-adhd": "https://github.com/ayghri/i-have-adhd",
+    "ponytail": "https://github.com/DietrichGebert/ponytail",
+}
 
 desc_map = {}
 for catalog in (codex, claude, grok):
@@ -71,7 +95,7 @@ out = [
     "",
     "> Auto-generated from marketplace catalogs — do not hand-edit. Edit the catalog JSONs and run `python scripts/generate-marketplace.py`.",
     "",
-    "This repo is a marketplace for **Codex** (`.agents/plugins/marketplace.json`), **Claude Code** (`.claude-plugin/marketplace.json`), and **Grok** (`.grok-plugin/marketplace.json`).",
+    "This repo is a marketplace for **Codex** (`.agents/plugins/marketplace.json`), **Claude Code** (`.claude-plugin/marketplace.json`), **Grok** (`.grok-plugin/marketplace.json`), and **Antigravity** (`.agents/plugins.json` + `.antigravity/plugins/`).",
     "",
     "## Plugins",
     "",
@@ -86,6 +110,10 @@ for plugin in codex_plugins:
         sources.append("Claude Code")
     if name in grok_names:
         sources.append("Grok")
+    if name in antigravity_local:
+        sources.append("Antigravity: local")
+    elif name in antigravity_urls:
+        sources.append("Antigravity: URL")
     description = desc_map.get(name, "")
     out.append(f"| **{name}** | {', '.join(sources)} | {description} |")
 
@@ -119,6 +147,18 @@ out.extend([
     "grok plugin marketplace add fyq163/agent-plugins",
     "```",
     "",
+    "### Antigravity",
+    "",
+    "Antigravity loads local multi-plugin repositories through `plugins.json` (`inherits`). Clone with submodules and point `~/.gemini/config/plugins.json` at `.agents/plugins.json`:",
+    "",
+    "```json",
+    "{",
+    "  \"inherits\": [",
+    "    { \"path\": \"/path/to/agent-plugins/.agents/plugins.json\" }",
+    "  ]",
+    "}",
+    "```",
+    "",
     "## Install by plugin",
     "",
 ])
@@ -134,6 +174,15 @@ for plugin in codex_plugins:
         out.append(f"- **Claude Code:** `claude plugin install {name}@{claude['name']}`")
     if name in grok_names and grok:
         out.append(f"- **Grok:** `grok plugin install {name}@{grok['name']} --trust`")
+    if name in antigravity_local:
+        plugin_rel = (
+            f"plugins/{name}"
+            if (ROOT / "plugins" / name / ".antigravity-plugin/plugin.json").exists()
+            else f".antigravity/plugins/{name}"
+        )
+        out.append(f"- **Antigravity:** Included automatically via `.agents/plugins.json` (or `agy plugin install ./{plugin_rel}`)")
+    elif name in antigravity_urls:
+        out.append(f"- **Antigravity:** `agy plugin install {antigravity_urls[name]}`")
     note = install_notes.get(name)
     if note:
         out.append(f"- **Setup:** {note}")
@@ -149,6 +198,7 @@ out.extend([
     "- Codex: `.agents/plugins/marketplace.json`",
     "- Claude Code: `.claude-plugin/marketplace.json`",
     "- Grok: `.grok-plugin/marketplace.json`",
+    "- Antigravity: `.agents/plugins.json` + `.antigravity/plugins/`",
     "",
 ])
 

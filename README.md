@@ -5,15 +5,19 @@
 
 ## What's in here
 
-This repo is a Codex plugin marketplace that bundles the plugins I actually use,
-along with some extra plugins. Each plugin lives in `plugins/<name>/` as a git
-submodule.
+This repo bundles plugins for Codex and other clients. The `plugins/` directory
+contains both git submodules and plugins maintained directly in this repo.
 
 ```
 agent-plugins/
-├── .agents/plugins/marketplace.json   # Codex catalog
+├── .agents/
+│   ├── plugins.json                   # Antigravity discovery manifest
+│   └── plugins/marketplace.json       # Codex catalog
+├── .antigravity/plugins/              # Antigravity adapters for submodules / hooks
+├── .claude-plugin/marketplace.json    # Claude Code catalog
 ├── .grok-plugin/marketplace.json      # Grok catalog (if you also use Grok)
-└── plugins/                           # actual plugin code (submodules)
+└── plugins/                           # plugin source
+    ├── azure-devops-board/            # includes .antigravity-plugin/plugin.json
     ├── codex-plugin-ssh-manager/
     ├── command-audit/
     ├── devops-ssh/
@@ -28,7 +32,7 @@ cd agent-plugins
 codex plugin marketplace add "$PWD"
 ```
 
-Then install the plugins you need. See the [installation guide](docs/INSTALL.md) for Codex, Claude Code, Grok, and OpenCode, and [MARKETPLACE.md](MARKETPLACE.md#install-by-plugin) for the plugin catalog.
+Then install the plugins you need. See the [installation guide](docs/INSTALL.md) for Codex, Claude Code, Grok, Antigravity, and OpenCode, and [MARKETPLACE.md](MARKETPLACE.md#install-by-plugin) for the plugin catalog.
 
 ## Updating plugins
 

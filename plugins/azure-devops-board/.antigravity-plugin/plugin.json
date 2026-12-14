@@ -1,0 +1,23 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "azure-devops-board",
+  "displayName": "Azure DevOps Board",
+  "version": "1.0.0",
+  "description": "Curated Azure DevOps skills synced from MicrosoftDocs/Agent-Skills: work items & queries (azure-boards), orgs/agent pools/Analytics (azure-devops), YAML pipelines & service connections (azure-pipelines).",
+  "author": {
+    "name": "fyq163",
+    "url": "https://github.com/fyq163"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "azure-devops",
+    "azure-boards",
+    "azure-pipelines"
+  ],
+  "suggestedPrompts": [
+    "Query and update Azure Boards work items using WIQL",
+    "Configure an Azure Pipelines YAML build and deployment pipeline",
+    "Inspect Azure DevOps agent pools, permissions, and analytics"
+  ]
+}

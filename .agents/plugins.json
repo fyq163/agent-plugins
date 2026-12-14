@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": ".antigravity/plugins"
+    },
+    {
+      "path": "plugins",
+      "include_only": [
+        "azure-devops-board"
+      ]
+    }
+  ]
+}

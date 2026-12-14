@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "command-audit",
+  "displayName": "Command Audit",
+  "version": "1.0.0",
+  "description": "Reminds the agent to use dedicated file editing tools (edit_file / write_file) instead of shell redirection, heredocs, or tee.",
+  "author": {
+    "name": "fyq163",
+    "url": "https://github.com/fyq163"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rules",
+    "command-audit",
+    "file-editing"
+  ],
+  "suggestedPrompts": [
+    "Modify a configuration file safely using edit_file instead of shell redirection",
+    "Create a new script file using write_file instead of cat heredoc",
+    "Review my recent changes without touching unrelated files"
+  ]
+}

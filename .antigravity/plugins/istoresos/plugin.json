@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "istoresos",
+  "displayName": "iStoreOS / Router Repair",
+  "version": "1.0.0",
+  "description": "Router repair and OpenWrt/iStoreOS operations playbook: DNS/DHCP/firewall/WAN/LAN/wireless troubleshooting, firmware dev (buildroot, ipk, LuCI), router config.",
+  "author": {
+    "name": "fyq163",
+    "url": "https://github.com/fyq163"
+  },
+  "repository": "https://github.com/fyq163/router-repair",
+  "license": "MIT",
+  "keywords": [
+    "router",
+    "openwrt",
+    "istoreos",
+    "network",
+    "firmware"
+  ],
+  "suggestedPrompts": [
+    "Diagnose DNS or WAN issues on an OpenWrt/iStoreOS router",
+    "Configure firewall4 rules or DDNS via UCI",
+    "Create an OpenWrt ipk package or LuCI app skeleton"
+  ]
+}
