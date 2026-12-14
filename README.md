@@ -21,6 +21,7 @@ agent-plugins/
     ├── codex-plugin-ssh-manager/
     ├── command-audit/
     ├── devops-ssh/
+    ├── hku-gateway-tools/
     └── istoresos/
 ```
 
@@ -33,6 +34,8 @@ codex plugin marketplace add "$PWD"
 ```
 
 Then install the plugins you need. See the [installation guide](docs/INSTALL.md) for Codex, Claude Code, Grok, Antigravity, and OpenCode, and [MARKETPLACE.md](MARKETPLACE.md#install-by-plugin) for the plugin catalog.
+
+For the HKU Gateway tool adapter on OpenCode 2, see its [installation instructions](plugins/hku-gateway-tools/README.md#install).
 
 ## Updating plugins
 

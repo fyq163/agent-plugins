@@ -1,0 +1,13 @@
+{
+  "name": "opencode-hku-gateway-tools",
+  "version": "0.1.0",
+  "description": "OpenCode plugin for HKU Gateway tool calling",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": ["index.js", "package.json"],
+  "scripts": {
+    "test": "node --test"
+  }
+}
